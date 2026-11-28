@@ -64,6 +64,7 @@
               {{ meilisearch_container_network }}
           register: meilisearch_network_deletion_result
           changed_when: meilisearch_container_network in meilisearch_network_deletion_result.stdout
+          failed_when: meilisearch_network_deletion_result.rc != 0 and 'not found' not in meilisearch_network_deletion_result.stderr
 
 - name: Check existence of Meilisearch local data path
   ansible.builtin.stat:
