@@ -85,5 +85,7 @@
         meilisearch_support_files_result.changed | default(false)
         or meilisearch_container_image_pull_result_ansible_module.changed | default(false)
         or meilisearch_container_image_pull_result_command.changed | default(false)
+        or meilisearch_network_creation_result_ansible_module.changed | default(false)
+        or meilisearch_network_creation_result_command.changed | default(false)
         or meilisearch_systemd_service_result.changed | default(false)
       }}
