@@ -25,6 +25,13 @@
     - meilisearch_gid
     - meilisearch_environment_variables_master_key
 
+- name: Fail if Meilisearch architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ meilisearch_architecture }}`) which is not currently supported.
+      This Meilisearch role also does not support self-building yet, so it's not possible to make use of it.
+  when: "meilisearch_architecture not in ['amd64', 'arm64']"
+
 # Meilisearch itself refuses to start in a production environment with a master key
 # shorter than 16 bytes ("The master key must be at least 16 bytes in a production
 # environment. The provided key is only 15 bytes.").

@@ -19,6 +19,8 @@ meilisearch_data_path: "{{ meilisearch_base_path }}/data"
 # renovate: datasource=docker depName=getmeili/meilisearch versioning=semver
 meilisearch_version: v1.60.1
 
+meilisearch_architecture: amd64
+
 meilisearch_uid: ""
 meilisearch_gid: ""
 
