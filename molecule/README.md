@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -57,6 +57,10 @@ The verification does not settle for the systemd unit reporting itself active �
 - `/experimental-features` must report the metrics feature as enabled, which this scenario switches on through `meilisearch_environment_variables_additional_variables` — proving that config beyond the key reaches the process — and `/metrics` must then serve Prometheus output
 - an index round trip: create an index, add two documents, follow each `202 Accepted` to the task it enqueued until that task succeeds, then search for a marker word that only one of the documents carries and get back that one document
 - the database Meilisearch wrote must be on the host at the configured data path, owned by the configured uid and gid, recording the version that was installed
+
+### `default-stale-container`
+
+Tests that Meilisearch is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
